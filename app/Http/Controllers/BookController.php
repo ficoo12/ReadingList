@@ -8,6 +8,7 @@ use Illuminate\View\View;
 
 class BookController extends Controller
 {
+    // Display a listing of the resource
     public function index(Request $request, OpenLibraryService $openLibrary): View
     {
         $validated = $request->validate([
