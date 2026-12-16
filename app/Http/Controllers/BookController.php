@@ -23,6 +23,7 @@ class BookController extends Controller
             'searchTerm' => $searchTerm,
             'hasSearched' => $hasSearched,
             'searchResults' => $hasSearched ? $openLibrary->searchBooks($searchTerm) : [],
+            'savedBooks' => Book::latest()->get(),
         ]);
     }
 
