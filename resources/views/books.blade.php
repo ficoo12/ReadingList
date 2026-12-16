@@ -1,7 +1,7 @@
 <x-layout>
   <div class="container mx-auto pt-24 flex flex-col items-center gap-10">
     <h1 class="text-center text-4xl">Let's find you <span class="italic text-orange-600  font-bold">next book</span> for reading!</h1>
-    <form method="GET" action="{{ route('books.index') }}" class="w-full max-w-5xl">
+    <form method="GET" action="/" class="w-full max-w-5xl">
       <input class="bg-gray-100 border-gray-800 border-2 px-4 py-3 rounded-full w-full" type="text" name="search" value="{{ request('search') }}" placeholder="type books title or ISBN..."></input>
     </form>
 
@@ -24,7 +24,14 @@
                     @endif
                     <h3 class="font-bold">{{ $book['title'] }}</h3>
                     <p class="text-sm text-gray-600">{{ $book['authors'] }}</p>
-                    <button class="absolute top-2 left-2 bg-gray-500 hover:bg-gray-400 text-white px-2 py-1 rounded-md hover:cursor-pointer">Save</button>
+                    <form method="POST" action="/books">
+                      {{-- protects app from cross site request forgery --}}
+                      @csrf
+                      <input type="hidden" name="title" value="{{ $book['title'] }}"/>
+                      <input type="hidden" name="author" value="{{ $book['authors'] }}"/>
+                      <input type="hidden" name="cover_url" value="{{ $book['cover_url'] }}"/>
+                      <button type="submit" class="absolute top-2 left-2 bg-gray-500 hover:bg-gray-400 text-white px-2 py-1 rounded-md hover:cursor-pointer">Save</button>
+                    </form>
                 </div>
             @endforeach
         </div>
