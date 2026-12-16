@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'openlibrary' => [
+        'base_url' => env('OPENLIBRAY_BASE_URL'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
