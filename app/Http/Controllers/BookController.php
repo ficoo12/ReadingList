@@ -18,7 +18,7 @@ class BookController extends Controller
 
         $searchTerm = $validated['search'] ?? '';
         $hasSearched = $searchTerm !== '';
-
+        // laravel turns each key from the array into variable that is why I can acess $savedBooks "immediately" on the frontend
         return view('books', [
             'searchTerm' => $searchTerm,
             'hasSearched' => $hasSearched,
