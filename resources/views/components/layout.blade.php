@@ -11,15 +11,15 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body>
-      <nav class="bg-orange-400 px-4 py-4">
+      <nav class="bg-white px-4 py-4 border-b-2 border-gray-300">
         <div>
-          <p class="italic text-xl"><span class="font-bold">Reading</span> List</p>
+          <p class="text-xl flex items-center"><span class="text-6xl mr-2">📖</span><span class="font-bold text-brand-500">Reading</span>List</p>
         </div>
       </nav>
       <main>
         {{ $slot }}
       </main>
-      <footer class="w-full bg-orange-800 text-white py-3 mt-10">
+      <footer class="w-full bg-white text-gray-900 py-3 mt-10 border-t-2 border-gray-300">
         <p class="text-center">Reading list © {{ now()->year }}<p>
       </footer>
     </body>

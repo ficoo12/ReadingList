@@ -1,32 +1,59 @@
-<div>
-    <h2 class="text-xl font-bold mb-4">My reading list</h2>
-    <input class="rounded-full border-2 border-gray-900 bg-gray-100 w-full p-2" type="text" wire:model.live.debounce.300ms="search" placeholder="Find book from the list..."/>
-
-    <select wire:model.live="status">
-      <option value="">All books</option>
-      @foreach($statuses as $status)
-        <option value={{ $status->value }}>
-          {{ str_replace('_', ' ', ucfirst($status->value)) }}
-        </option>
-      @endforeach
-    </select>
-
-    @if(session('success'))
-        <p class="text-green-700 mb-4">{{ session('success') }}</p>
-    @endif
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-5xl">
-        @forelse ($books as $book)
-            <div wire:key="{{ $book->id }}">
-              @if ($book->cover_url)
-                  <img src="{{ $book->cover_url }}" alt="{{ $book->title }}" loading="lazy">
-              @else
-                  <div class="bg-gray-200 aspect-2/3 flex items-center justify-center">No cover</div>
-              @endif
-              <h3 class="font-bold">{{ $book->title }}</h3>
-              <p class="text-sm text-gray-600">{{ $book->author }}</p>
-            </div>
-        @empty
-          <p class="text-gray-500">No saved books yet!</p>
-        @endforelse
+<div x-data="{layout: $persist('grid')}">
+    <div class="flex justify-between items-center mb-8">
+      <div class="flex gap-4 items-center">
+        <h2 class="text-xl font-bold">My reading list</h2>
+        <div class="flex">
+          <button type="button"  x-on:click="layout = 'grid'"
+          :class="layout === 'grid' ? 'bg-brand-500' : 'bg-white'"
+          class="flex gap-2 items-center px-3 rounded-md border-2 border-r-0 border-gray-900 cursor-pointer rounded-tr-none rounded-br-none w-30 py-2">
+            <x-heroicon-o-squares-2x2 class="size-6 bg-brand-100 p-1 rounded-md" />
+            Grid
+          </button>
+          <button type="button" x-on:click="layout = 'carousel'"
+                  :class="layout === 'carousel' ? 'bg-brand-500' : 'bg-white'"
+                  class="flex gap-2 items-center px-3 rounded-md border-2 border-gray-900 cursor-pointer border-l-0 rounded-tl-none rounded-bl-none w-30 py-2">
+            <x-heroicon-o-view-columns class="size-6 bg-brand-100 p-1 rounded-md"  />
+            Carousel
+          </button>
+        </div>
       </div>
+      <div class="flex gap-2">
+        <div class="search">
+          <input class="search-field" type="text" wire:model.live.debounce.300ms="search" placeholder="Find book from the list..."/>
+          <x-heroicon-o-magnifying-glass
+          class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 size-5 text-gray-500"
+          aria-hidden="true" />
+        </div>
+        <select class="select-field" wire:model.live="status">
+          <option value="">All books</option>
+          @foreach($statuses as $status)
+            <option value={{ $status->value }}>
+              {{ str_replace('_', ' ', ucfirst($status->value)) }}
+            </option>
+          @endforeach
+        </select>
+      </div>
+    </div>
+    @if(session('success'))
+        <p class="alert alert-success">{{ session('success') }}</p>
+    @endif
+    <div class="relative w-full max-w-5xl">
+      <div x-ref="track"
+           :class="layout === 'grid'
+              ? 'grid grid-cols-2 md:grid-cols-4 gap-6'
+              : 'flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 *:shrink-0 *:w-56 *:snap-start'">
+          @forelse ($books as $book)
+            <x-saved-book-item :book="$book"/>
+          @empty
+            <p class="alert alert-empty">No saved books yet!</p>
+          @endforelse
+      </div>
+    
+      <div x-show="layout === 'carousel'" x-cloak class="flex justify-end gap-2 mt-2">
+        <button type="button" x-on:click="$refs.track.scrollBy({ left: -300, behavior: 'smooth' })"
+                class="px-3 py-1 rounded-md bg-white border-2 border-gray-900 cursor-pointer">←</button>
+        <button type="button" x-on:click="$refs.track.scrollBy({ left: 300, behavior: 'smooth' })"
+                class="px-3 py-1 rounded-md bg-white border-2 border-gray-900 cursor-pointer">→</button>
+      </div>
+    </div>
 </div>
