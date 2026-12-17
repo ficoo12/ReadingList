@@ -11,3 +11,71 @@
 body {
     @apply bg-gray-100 text-gray-900 min-h-screen;
 }
+
+/* Design system - colors */
+@theme {
+    --color-brand-50: var(--color-orange-50);
+    --color-brand-100: var(--color-orange-100);
+    --color-brand-200: var(--color-orange-200);
+    --color-brand-300: var(--color-orange-300);
+    --color-brand-400: var(--color-orange-400);
+    --color-brand-500: var(--color-orange-500);
+    --color-brand-600: var(--color-orange-600);
+    --color-brand-700: var(--color-orange-700);
+    --color-brand-800: var(--color-orange-800);
+    --color-brand-900: var(--color-orange-900);
+}
+
+/* Design system - components */
+
+@layer components {
+    /* alert messages */
+    .alert {
+        @apply flex justify-center items-center mx-auto py-10 px-4 bg-gray-200 mt-4 mb-4 rounded-md;
+    }
+    .alert-empty {
+        @apply text-gray-900;
+    }
+    .alert-success {
+        @apply text-green-800;
+    }
+    .alert-error {
+        @apply text-red-800;
+    }
+
+    /* book items */
+    .book {
+        @apply bg-brand-100 rounded-lg overflow-hidden relative;
+
+        .cover_img {
+            @apply w-full h-80 object-cover;
+        }
+        .no-cover {
+            @apply bg-gray-200 w-full h-80 flex justify-center items-center;
+        }
+        h3 {
+            @apply px-3 py-2 font-bold;
+        }
+        p {
+            @apply px-3 pb-4 italic text-brand-700;
+        }
+        button {
+            @apply absolute top-2 right-2 bg-brand-200 hover:bg-brand-500 hover:text-white  text-gray-900 px-2 py-1 rounded-md hover:cursor-pointer transition-all ease-linear duration-75;
+        }
+    }
+
+    /* input fields */
+    .search {
+        @apply relative;
+
+        .search-field {
+            @apply rounded-md border-2 border-gray-900 bg-white w-full py-2 px-3 focus:outline-hidden focus:border-brand-600;
+        }
+        .search-icon {
+            @apply pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 size-5 text-gray-500;
+        }
+    }
+    .select-field {
+        @apply bg-white border-gray-900 border-2 rounded-md py-2 px-3 focus:outline-hidden focus:border-brand-600;
+    }
+}
