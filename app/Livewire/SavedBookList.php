@@ -2,12 +2,15 @@
 
 namespace App\Livewire;
 
+use App\Enums\BookStatus;
 use App\Models\Book;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class SavedBookList extends Component
 {
+
+    public string $status = '';
     // this public string variable is now available in blade view component
     public string $search = '';
 
@@ -20,14 +23,12 @@ class SavedBookList extends Component
     
     public function render()
     {
-        if($this->search) {
-            return view('livewire.saved-book-list', [
-                'books' => Book::where('title', 'LIKE', "%{$this->search}%")->get(),
-            ]);
-        }
-
         return view('livewire.saved-book-list', [
-            'books' => Book::all()
+            'books' => Book::query()
+            ->when($this->search, fn ($query) => $query->where('title', 'like', "%{$this->search}%"))
+            ->when($this->status, fn ($query) => $query->where('status', $this->status))
+            ->get(),
+            'statuses' => BookStatus::cases(),
         ]);
     }
 }
