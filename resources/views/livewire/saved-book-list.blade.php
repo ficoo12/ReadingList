@@ -1,15 +1,10 @@
 <div>
     <h2 class="text-xl font-bold mb-4">My reading list</h2>
-    <input class="rounded-full border-2 border-gray-900 bg-gray-100 w-full p-2" type="text" wire:model.live.debounce.300ms="search" placeholder="Pretraži spremljene knjige..."/>
+    <input class="rounded-full border-2 border-gray-900 bg-gray-100 w-full p-2" type="text" wire:model.live.debounce.300ms="search" placeholder="Find book from the list..."/>
 
     @if(session('success'))
         <p class="text-green-700 mb-4">{{ session('success') }}</p>
     @endif
-    {{-- <div>
-      <p>Count: {{ $count }}</p>
-      <button wire:click="increment">+1</button>
-      <button wire:click="decrement">-1</button>
-    </div> --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-5xl">
         @forelse ($books as $book)
             <div wire:key="{{ $book->id }}">
