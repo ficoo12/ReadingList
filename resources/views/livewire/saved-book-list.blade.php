@@ -1,9 +1,20 @@
-<div>
+<div x-data="{layout: $persist('grid')}">
     <div class="flex justify-between items-center mb-8">
-      <div>
+      <div class="flex gap-4 items-center">
         <h2 class="text-xl font-bold">My reading list</h2>
-        <div>
-          
+        <div class="flex">
+          <button type="button"  x-on:click="layout = 'grid'"
+          :class="layout === 'grid' ? 'bg-brand-500' : 'bg-white'"
+          class="flex gap-2 items-center px-3 rounded-md border-2 border-r-0 border-gray-900 cursor-pointer rounded-tr-none rounded-br-none w-30 py-2">
+            <x-heroicon-o-squares-2x2 class="size-6 bg-brand-100 p-1 rounded-md" />
+            Grid
+          </button>
+          <button type="button" x-on:click="layout = 'carousel'"
+                  :class="layout === 'carousel' ? 'bg-brand-500' : 'bg-white'"
+                  class="flex gap-2 items-center px-3 rounded-md border-2 border-gray-900 cursor-pointer border-l-0 rounded-tl-none rounded-bl-none w-30 py-2">
+            <x-heroicon-o-view-columns class="size-6 bg-brand-100 p-1 rounded-md"  />
+            Carousel
+          </button>
         </div>
       </div>
       <div class="flex gap-2">
@@ -26,11 +37,23 @@
     @if(session('success'))
         <p class="alert alert-success">{{ session('success') }}</p>
     @endif
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full max-w-5xl">
-        @forelse ($books as $book)
-          <x-saved-book-item :book="$book"/>
-        @empty
-          <p class="alert alert-empty">No saved books yet!</p>
-        @endforelse
+    <div class="relative w-full max-w-5xl">
+      <div x-ref="track"
+           :class="layout === 'grid'
+              ? 'grid grid-cols-2 md:grid-cols-4 gap-6'
+              : 'flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 *:shrink-0 *:w-56 *:snap-start'">
+          @forelse ($books as $book)
+            <x-saved-book-item :book="$book"/>
+          @empty
+            <p class="alert alert-empty">No saved books yet!</p>
+          @endforelse
+      </div>
+    
+      <div x-show="layout === 'carousel'" x-cloak class="flex justify-end gap-2 mt-2">
+        <button type="button" x-on:click="$refs.track.scrollBy({ left: -300, behavior: 'smooth' })"
+                class="px-3 py-1 rounded-md bg-white border-2 border-gray-900 cursor-pointer">←</button>
+        <button type="button" x-on:click="$refs.track.scrollBy({ left: 300, behavior: 'smooth' })"
+                class="px-3 py-1 rounded-md bg-white border-2 border-gray-900 cursor-pointer">→</button>
+      </div>
     </div>
 </div>

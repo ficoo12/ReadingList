@@ -8,5 +8,5 @@
   @endif
   <h3 class="font-bold">{{ $book['title'] }}</h3>
   <p class="text-sm text-gray-600">{{ $book['authors'] }}</p>
-  <button wire:click="save('{{ $book['key'] }}')">+ Add to list 📚</button>
+  <button class="save_btn" wire:click="save('{{ $book['key'] }}')">+ Add to list 📚</button>
 </div>
