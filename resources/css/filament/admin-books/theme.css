@@ -1,0 +1,16 @@
+@import "../../../../vendor/filament/filament/resources/css/theme.css";
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.stat-reading {
+    @apply bg-sky-50 ring-sky-300 dark:bg-sky-950 dark:ring-sky-800;
+}
+
+.stat-want-to-read {
+    @apply bg-amber-50 ring-amber-300 dark:bg-amber-950 dark:ring-amber-800;
+}
+
+.stat-read {
+    @apply bg-green-50 ring-green-300 dark:bg-green-950 dark:ring-green-800;
+}
