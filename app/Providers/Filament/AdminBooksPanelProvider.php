@@ -27,20 +27,17 @@ class AdminBooksPanelProvider extends PanelProvider
             ->default()
             ->id('admin-books')
             ->path('admin-books')
+            ->viteTheme('resources/css/filament/admin-books/theme.css')
             ->login()
             ->colors([
                 'primary' => Color::Amber,
             ])
+            ->font('Poppins')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
+            ->pages([])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
-            ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
-            ])
+            ->widgets([])
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,
