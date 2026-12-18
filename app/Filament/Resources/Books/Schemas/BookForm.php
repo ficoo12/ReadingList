@@ -31,6 +31,7 @@ class BookForm
                     ])
                     ->default('want_to_read')
                     ->required(),
+                Select::make('categories')->relationship('categories', 'name')->multiple()->preload()->searchable(),
                 // prohibitedUnless because rating only makes sense once status is set to read
                 // requiredIf if status is set to read giving a rate is a must
                 TextInput::make('rating')
