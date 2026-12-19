@@ -9,5 +9,5 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::get('/books', fn () => Book::with('categories')->get());
+Route::apiResource('/books', BookController::class)->only(['index', 'show']);
 
