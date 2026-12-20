@@ -15,7 +15,7 @@ return [
     */
 
     'openlibrary' => [
-        'base_url' => env('OPENLIBRAY_BASE_URL'),
+        'base_url' => env('OPENLIBRARY_BASE_URL'),
     ],
 
     'postmark' => [
