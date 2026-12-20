@@ -25,4 +25,19 @@
             @endforeach
         </div>
     @endif
+    @if ($hasSearched && ($page > 1 || $hasMorePages))
+        <div class="flex justify-center items-center gap-4 mt-6">
+            <button wire:click="goToPreviousPage"
+                    wire:loading.attr="disabled" @disabled($page === 1)>
+                ← Previous
+            </button>
+        
+            <span>Page {{ $page }}</span>
+        
+            <button wire:click="goToNextPage"
+                    wire:loading.attr="disabled" @disabled(! $hasMorePages)>
+                Next →
+            </button>
+        </div>
+    @endif
 </div>
