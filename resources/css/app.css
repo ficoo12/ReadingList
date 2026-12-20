@@ -42,10 +42,13 @@ body {
     .alert-error {
         @apply text-red-800;
     }
+    .alert-info {
+        @apply text-gray-900;
+    }
 
     /* book items */
     .book {
-        @apply bg-brand-100 rounded-lg overflow-hidden relative;
+        @apply bg-brand-100 rounded-lg overflow-hidden relative flex flex-col h-127.5;
 
         .cover_img {
             @apply w-full h-80 object-cover;
@@ -63,7 +66,7 @@ body {
             @apply absolute top-2 right-2 bg-brand-200 hover:bg-brand-500 hover:text-white  text-gray-900 px-2 py-1 rounded-md hover:cursor-pointer transition-all ease-linear duration-75;
         }
         .details_btn {
-            @apply mx-3 mb-4 bg-brand-400 px-3 py-2 rounded-sm hover:bg-brand-500 hover:text-white hover:cursor-pointer transition-all ease-linear duration-75;
+            @apply mt-auto mx-3 mb-4 bg-brand-400 px-3 py-2 rounded-sm hover:bg-brand-500 hover:text-white hover:cursor-pointer transition-all ease-linear duration-75;
         }
     }
 
@@ -88,4 +91,28 @@ body {
     .select-field {
         @apply bg-white border-gray-900 border-2 rounded-md py-2 px-3 focus:outline-hidden focus:border-brand-600;
     }
+
+    /* buttons */
+
+    .mainBtn {
+        @apply mt-auto  bg-brand-400 px-3 py-2 rounded-sm hover:bg-brand-500 hover:text-white hover:cursor-pointer transition-all ease-linear duration-75;
+    }
+    .secBtn {
+        @apply mt-auto underline text-brand-500 px-3 py-2 rounded-sm hover:text-brand-700 hover:cursor-pointer transition-all ease-linear duration-75 font-medium;
+    }
+}
+
+/* safari/chrome */
+.carousel::-webkit-scrollbar {
+    height: 8px;
+}
+.carousel::-webkit-scrollbar-track {
+    background: transparent;
+}
+.carousel::-webkit-scrollbar-thumb {
+    background: var(--color-brand-400);
+    border-radius: 9999px;
+}
+.carousel {
+    scrollbar-color: var(--color-brand-400) transparent;
 }

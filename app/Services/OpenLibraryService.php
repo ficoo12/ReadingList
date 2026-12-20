@@ -32,7 +32,7 @@ class OpenLibraryService
         }
 
         try {
-            $response = Http::baseUrl(config('services.openlibrary.base_url'))->acceptJson()->timeout(10)->retry(2, 300)->get('/search.json', $parameters);
+            $response = Http::baseUrl(config('services.openlibrary.base_url'))->acceptJson()->timeout(5)->retry(1)->get('/search.json', $parameters);
         } catch (ConnectionException|RequestException $exception) {
             Log::warning('Open Library search failed', ['message' => $exception->getMessage()]);
 

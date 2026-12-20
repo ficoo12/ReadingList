@@ -1,6 +1,7 @@
-<div x-data="{layout: $persist('grid')}">
-    <div class="flex justify-between items-center mb-8">
-      <div class="flex gap-4 items-center">
+<section id="my-list" class="bg-amber-200" x-data="{layout: $persist('grid')}">
+  <div class="container mx-auto py-10 px-2">
+    <div class="flex mb-6 flex-col gap-2 xl:flex-row xl:justify-between">
+      <div class="flex items-center flex-col gap-2 md:flex-row justify-between">
         <h2 class="text-xl font-bold">My reading list</h2>
         <div class="flex">
           <button type="button"  x-on:click="if (layout !== 'grid') { layout = 'grid'; $wire.updateListing() }"
@@ -17,7 +18,7 @@
           </button>
         </div>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-col gap-2 lg:flex-row justify-end">
         <div class="search">
           <input class="search-field" type="text" wire:model.live.debounce.300ms="search" placeholder="Find book from the list..."/>
           <x-heroicon-o-magnifying-glass
@@ -34,14 +35,12 @@
         </select>
       </div>
     </div>
-    @if(session('success'))
-        <p class="alert alert-success">{{ session('success') }}</p>
-    @endif
-    <div class="relative w-full max-w-5xl">
+    <x-flash-message type="success" />
+    <div class="relative w-full">
       <div x-ref="track"
            :class="layout === 'grid'
-              ? 'grid grid-cols-2 md:grid-cols-4 gap-6'
-              : 'flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 *:shrink-0 *:w-56 *:snap-start'">
+              ? 'grid grid-cols-2 md:grid-cols-4 gap-3'
+              : 'carousel flex gap-3 overflow-x-auto snap-x snap-mandatory pb-4 *:shrink-0 *:w-56 *:snap-start'">
           @forelse ($books as $book)
             <x-saved-book-item :book="$book"/>
           @empty
@@ -63,4 +62,5 @@
                 class="px-3 py-1 rounded-md bg-white border-2 border-gray-900 cursor-pointer">→</button>
       </div>
     </div>
-</div>
+  </div>
+</section>
