@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
@@ -13,7 +14,7 @@ class OpenLibraryService
 
     public function searchBooks(string $searchTerm, int $page = 1): ?array
     {
-        $searchTerm = trim($searchTerm);
+        $searchTerm = mb_strtolower(preg_replace('/\s+/', ' ', trim($searchTerm)));
 
         if ($searchTerm === '') {
             return ['books' => [], 'numFound' => 0];
@@ -31,8 +32,29 @@ class OpenLibraryService
             $parameters['title'] = $searchTerm;
         }
 
+        $cacheKey = 'openlibrary:search:'.md5(json_encode($parameters));
+
+        $cachedResult = Cache::get($cacheKey);
+
+        if ($cachedResult !== null) {
+            return $cachedResult;
+        }
+
+        $result = $this->fetchFromApi($parameters);
+
+        if ($result !== null) {
+            Cache::put($cacheKey, $result, now()->addMinutes(config('services.openlibrary.search_cache_minutes')));
+        }
+
+        return $result;
+    }
+
+    private function fetchFromApi(array $parameters): ?array
+    {
         try {
-            $response = Http::baseUrl(config('services.openlibrary.base_url'))->acceptJson()->timeout(5)->retry(1)->get('/search.json', $parameters);
+            $response = Http::baseUrl(config('services.openlibrary.base_url'))
+                ->acceptJson()->timeout(5)->retry(2, 300)
+                ->get('/search.json', $parameters);
         } catch (ConnectionException|RequestException $exception) {
             Log::warning('Open Library search failed', ['message' => $exception->getMessage()]);
 

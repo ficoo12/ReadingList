@@ -20,7 +20,7 @@
        <x-flash-message type="success" />
        <x-flash-message type="info" /> 
         @if ($searchResults === null)
-        <p class="alert-error">Search is unavailable right now. Please try again later.</p>
+        <p class="alert-error text-center mt-10">Search is unavailable right now. Please try again later.</p>
         @elseif (! $hasSearched)
         <p class="alert alert-empty max-w-2xl text-center border-brand-300 border-2 bg-brand-50">Start typing a title or ISBN (at least 3 characters)<br> to search books...</p>
         @elseif ($hasSearched && count($searchResults) === 0)
