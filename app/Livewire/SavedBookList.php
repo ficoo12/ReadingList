@@ -55,7 +55,7 @@ class SavedBookList extends Component
     {
         return view('livewire.saved-book-list', [
             'books' => Book::query()
-                ->when($this->search, fn ($query) => $query->where('title', 'like', "%{$this->search}%"))
+                ->when($this->search, fn ($query) => $query->whereLike('title', "%{$this->search}%"))
                 ->when($this->status, fn ($query) => $query->where('status', $this->status))
                 ->latest('id')
                 ->paginate($this->perPage),
