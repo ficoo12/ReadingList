@@ -16,6 +16,7 @@ return [
 
     'openlibrary' => [
         'base_url' => env('OPENLIBRARY_BASE_URL'),
+        'search_cache_minutes' => (int) env('OPENLIBRARY_SEARCH_CACHE_MINUTES', 60),
     ],
 
     'postmark' => [
