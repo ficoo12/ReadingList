@@ -1,9 +1,16 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "ficoo12/reading-list",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "A personal reading list app",
+    "keywords": [
+        "laravel",
+        "livewire",
+        "filament",
+        "books",
+        "reading-list",
+        "open-library"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
