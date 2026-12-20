@@ -3,13 +3,13 @@
       <div class="flex gap-4 items-center">
         <h2 class="text-xl font-bold">My reading list</h2>
         <div class="flex">
-          <button type="button"  x-on:click="layout = 'grid'"
+          <button type="button"  x-on:click="if (layout !== 'grid') { layout = 'grid'; $wire.updateListing() }"
           :class="layout === 'grid' ? 'bg-brand-500' : 'bg-white'"
           class="flex gap-2 items-center px-3 rounded-md border-2 border-r-0 border-gray-900 cursor-pointer rounded-tr-none rounded-br-none w-30 py-2">
             <x-heroicon-o-squares-2x2 class="size-6 bg-brand-100 p-1 rounded-md" />
             Grid
           </button>
-          <button type="button" x-on:click="layout = 'carousel'"
+          <button type="button" x-on:click="if (layout !== 'carousel') { layout = 'carousel'; $wire.updateListing() }"
                   :class="layout === 'carousel' ? 'bg-brand-500' : 'bg-white'"
                   class="flex gap-2 items-center px-3 rounded-md border-2 border-gray-900 cursor-pointer border-l-0 rounded-tl-none rounded-bl-none w-30 py-2">
             <x-heroicon-o-view-columns class="size-6 bg-brand-100 p-1 rounded-md"  />
@@ -47,8 +47,15 @@
           @empty
             <p class="alert alert-empty">No saved books yet!</p>
           @endforelse
+          @if ($books->hasMorePages())
+            <div  x-show="layout === 'carousel'" x-cloak class="load-more-books">
+              <button type="button" wire:click="loadMore">Load more books</button>
+            </div>
+          @endif
       </div>
-    
+      <div x-show="layout === 'grid'" x-cloak class="w-full mt-6">
+        {{ $books->links() }} 
+      </div>
       <div x-show="layout === 'carousel'" x-cloak class="flex justify-end gap-2 mt-2">
         <button type="button" x-on:click="$refs.track.scrollBy({ left: -300, behavior: 'smooth' })"
                 class="px-3 py-1 rounded-md bg-white border-2 border-gray-900 cursor-pointer">←</button>
