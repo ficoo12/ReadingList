@@ -29,6 +29,7 @@ class AdminBooksPanelProvider extends PanelProvider
             ->path('admin-books')
             ->viteTheme('resources/css/filament/admin-books/theme.css')
             ->login()
+            ->spa()
             ->colors([
                 'primary' => Color::Amber,
             ])

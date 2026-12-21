@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Category extends Model
 {
+    protected $fillable = ['name'];
     public function books(): BelongsToMany{
         return $this->belongsToMany(Book::class)->withTimestamps();
     }

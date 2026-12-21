@@ -34,15 +34,15 @@
         @endif
         @if ($hasSearched && ($page > 1 || $hasMorePages))
             <div class="flex justify-center items-center gap-4 mt-6">
-                <button class="hover:bg-brand-400 active:bg-brand-600 px-2 py-1 cursor-pointer rounded-md hover:text-white transition-all ease-in-out duration-75" wire:click="goToPreviousPage"
-                        wire:loading.attr="disabled" @disabled($page === 1)>
+                <button class="hover:bg-brand-400 active:bg-brand-600 px-2 py-1 cursor-pointer rounded-md hover:text-white transition-all ease-in-out duration-75 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-inherit disabled:active:bg-transparent" wire:click="goToPreviousPage"
+                        wire:loading.class="pointer-events-none opacity-60" @disabled($page === 1)>
                     ←
                 </button>
             
                 <p class="text-brand-600">Page {{ $page }}</p>
             
-                <button class="hover:bg-brand-400 active:bg-brand-600 px-2 py-1 cursor-pointer rounded-md hover:text-white transition-all ease-in-out duration-75" wire:click="goToNextPage"
-                        wire:loading.attr="disabled" @disabled(! $hasMorePages)>
+                <button class="hover:bg-brand-400 active:bg-brand-600 px-2 py-1 cursor-pointer rounded-md hover:text-white transition-all ease-in-out duration-75 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-inherit disabled:active:bg-transparent" wire:click="goToNextPage"
+                        wire:loading.class="pointer-events-none opacity-60" @disabled(! $hasMorePages)>
                     →
                 </button>
             </div>
